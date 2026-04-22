@@ -1,0 +1,30 @@
+# ---------- LaTeX build artifacts ----------
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+build/
+
+# ---------- Compiled PDFs (regenerable from .tex) ----------
+# Reference PDFs under refs/ are NOT ignored (see leading `/` below).
+/main.pdf
+/template.pdf
+
+# ---------- Editor / tooling ----------
+.claude/
+.vscode/
+*.swp
+*.swo
+.DS_Store
