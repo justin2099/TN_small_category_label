@@ -1,0 +1,146 @@
+% =============================================================
+%  preamble.sty — formatting and environment setup
+%  for the note "Tensor Network with Small Category Label"
+%
+%  Theorem style: Option 3 — indented on both sides,
+%    classical bold/italic body conventions, no colour.
+% =============================================================
+\ProvidesPackage{preamble}[2026/04/22 Note formatting preamble]
+
+% ---------- Elegant fonts (Palatino-based) ----------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[sc]{mathpazo}     % Palatino text + matching math
+\linespread{1.06}
+\RequirePackage{microtype}
+
+% ---------- Math ----------
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\RequirePackage{physics}          % \ket, \bra, \braket, \dv, \pdv, \Tr, ...
+\RequirePackage{braket}
+\RequirePackage{slashed}
+
+% ---------- Diagrams ----------
+\RequirePackage{tikz}
+\RequirePackage{tikz-cd}
+\usetikzlibrary{
+  arrows.meta, calc, decorations.pathmorphing, decorations.markings,
+  positioning, shapes.geometric, cd, matrix, fit, backgrounds
+}
+\RequirePackage{float}            % provides the [H] float specifier
+
+% ---------- Graphics & layout ----------
+\RequirePackage{graphicx}
+\RequirePackage{geometry}
+\geometry{margin=1in}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{changepage}       % provides the adjustwidth environment
+
+% ---------- Colors ----------
+\RequirePackage[dvipsnames]{xcolor}
+
+% ---------- Hyperlinks & refs ----------
+\RequirePackage[colorlinks=true,
+            linkcolor=RoyalBlue,
+            citecolor=ForestGreen,
+            urlcolor=RoyalBlue]{hyperref}
+\RequirePackage{cleveref}
+
+% =============================================================
+%  Theorem environments — Option 3: both-side indent, no colour.
+%
+%  Conventions:
+%    * Theorem / Proposition / Lemma / Corollary
+%        bold header, italic body  (AMS "plain" style)
+%    * Definition / Example
+%        bold header, upright body (AMS "definition" style)
+%    * Remark
+%        italic header, upright body (AMS "remark" style)
+%
+%  All environments are indented on both sides. The indentation
+%  is handled automatically; you just write
+%     \begin{theorem}...\end{theorem}
+%  as usual.
+% =============================================================
+
+% ---- amsthm styles ----
+\newtheoremstyle{indentPlain}%
+  {1.0em}% space above
+  {1.0em}% space below
+  {\itshape}% body font
+  {}%         indent (done outside via adjustwidth)
+  {\bfseries}% header font
+  {.}%        punctuation after header
+  {0.5em}%    space after header
+  {}%
+
+\newtheoremstyle{indentDef}%
+  {1.0em}{1.0em}{\normalfont}{}%
+  {\bfseries}{.}{0.5em}{}
+
+\newtheoremstyle{indentRem}%
+  {1.0em}{1.0em}{\normalfont}{}%
+  {\itshape}{.}{0.5em}{}
+
+% ---- inner (raw amsthm) environments ----
+\theoremstyle{indentPlain}
+\newtheorem{innertheorem}{Theorem}[section]
+\newtheorem{innerproposition}[innertheorem]{Proposition}
+\newtheorem{innerlemma}[innertheorem]{Lemma}
+\newtheorem{innercorollary}[innertheorem]{Corollary}
+
+\theoremstyle{indentDef}
+\newtheorem{innerdefinition}[innertheorem]{Definition}
+\newtheorem{innerexample}[innertheorem]{Example}
+
+\theoremstyle{indentRem}
+\newtheorem*{innerremark}{Remark}
+
+% ---- indent amount (change here to tune the look globally) ----
+\newcommand{\thmindent}{1.5em}
+
+% how much to tighten the vertical space on both sides of theorem envs
+% (applied symmetrically, so before/after stay balanced)
+\newlength{\thmshrinkbefore}
+\newlength{\thmshrinkafter}
+\setlength{\thmshrinkbefore}{1.2em}
+\setlength{\thmshrinkafter}{0.0em}
+
+% ---- public environments: adjustwidth wrapper + inner amsthm ----
+\newenvironment{theorem}[1][]{%
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innertheorem}[#1]}%
+  {\end{innertheorem}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+\newenvironment{proposition}[1][]{%
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innerproposition}[#1]}%
+  {\end{innerproposition}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+\newenvironment{lemma}[1][]{%
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innerlemma}[#1]}%
+  {\end{innerlemma}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+\newenvironment{corollary}[1][]{%
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innercorollary}[#1]}%
+  {\end{innercorollary}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+\newenvironment{definition}[1][]{
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innerdefinition}[#1]}%
+  {\end{innerdefinition}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+\newenvironment{example}[1][]{%
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innerexample}[#1]}%
+  {\end{innerexample}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+\newenvironment{remark}{%
+  \vspace*{-\thmshrinkbefore}\begin{adjustwidth}{\thmindent}{\thmindent}\begin{innerremark}}%
+  {\end{innerremark}\end{adjustwidth}\par\addvspace{\topsep}\addvspace{\partopsep}\vspace*{-\thmshrinkafter}}
+
+% =============================================================
+%  End of preamble.sty
+% =============================================================
+\endinput
