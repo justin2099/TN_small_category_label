@@ -28,3 +28,13 @@ build/
 *.swp
 *.swo
 .DS_Store
+.codex
+
+# ---------- Some notes GPT generated ----------
+notes/
+
+# ---------- Reference PDFs (copyrighted; do not push) ----------
+# Already-tracked refs are kept via explicit negations.
+refs/*.pdf
+!refs/0506438v3.pdf
+!refs/FusionCats.pdf
