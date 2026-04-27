@@ -106,7 +106,7 @@ Heisenberg model is made up of N different spins, the Hilbert space is $\mathcal
 And then let us introduce the definition of symmetric tensor:
 
 \begin{definition}[symmetric tensor]
-    Suppose that we have a tensor product space $V_1 \otimes \dots V_N$, and $G$ acts (represents) on each space independently as $\rho_g^i: V_i \rightarrow V_i$. A symmetric tensor inside this tensor product space is unchanged under the group action.
+    Suppose that we have a tensor product space $V_1 \otimes \dots V_N$, and $G$ acts (represents) on each space independently as $\rho_g^i: V_i \rightarrow V_i$. A $G$ symmetric tensor inside this tensor product space is unchanged under the group action.
 \end{definition}
 
 In diagrammatic form, the condition reads (shown here for a rank-3 tensor $T$):
@@ -132,7 +132,7 @@ In diagrammatic form, the condition reads (shown here for a rank-3 tensor $T$):
 % --- RHS: T alone with three bare legs ---
 \node[tens] (T2) at (5.6, 0) {$T$};
 \foreach \x in {-0.9, 0, 0.9}{
-  \draw[leg] ($(T2.north)+(\x,0)$) -- ++(0, 1.75);
+  \draw[leg] ($(T2.north)+(\x,0)$) -- ++(0, 1.35);
 }
 \end{tikzpicture}
 \caption{Graphical statement of the symmetric-tensor condition (shown for rank 3): applying $u^{i}_g$ to every leg of $T$ returns the same tensor.}
@@ -147,18 +147,117 @@ In diagrammatic form, the condition reads (shown here for a rank-3 tensor $T$):
 This example tells us that symmetric tensors in other words is a singlet (trivial representation) in the tensor product state. Taking SU2 as example, the ground state of heisenberg model lives in the sector $\mathcal{H}_{(J=0,M=0)}$. 
 We are going to prove that the many body tensor network state, if itself is symmetric under the onsite symmetry, can be decomposed to local tensors which are symmetric.
 
-\begin{remark}
-    When doing abelian tensor network the setup looks a little bit different. When using abelian symmetry we use the terminology quantum number divergence. We know that the irreducible representations of an abelian group can only be 1-dimensional.
-    
-\end{remark}
-\begin{theorem}
 
+\begin{theorem}
+  If an MPS state is symmetric under the action of an onsite symmetry with gropu $G$, then we can always perform a gauge trasformation to the bonds of the MPS such that the new local tensors are $G$ symmetric.
 \end{theorem}
 
 
 \begin{proof}
-Sketch.
+  leave as exercise.
 \end{proof}
+
+
+
+\begin{remark}
+    It seems that if the state we are targeting is symmetric up to our definition, it is limited to singlet. Actual ground state or any state we are interested in may not be singlet, the gorund state sunspace can be any representation of the symmetry group. 
+    When doing abelian tensor network the setup looks a little bit different. When using abelian symmetry we use the terminology quantum number divergence. We know that the irreducible representations of an abelian group can only be 1-dimensional. 
+    
+    to be continued.
+\end{remark}
+
+%skip those hard parts, I need time to make my words clear. these are important details. To expain them clearly in words is really important otherwise I can never be sure that I actually know it.
+
+The argument above give us enough reason to study the property of symmetric tensor. In the next chapter we would 
+find that symmetric tensor is natural in another sense in category theory, as morphisms in the category $Rep(G)$.
+
+\subsection{the structure of symmetric tensor: a first visit}
+Before we step into the discussion of the structure of symmetric tensor, I need to specify my convention. Let me briefly review the definition of tensor, and the notation we use for tensor and group representation in the conventional linear algebra context.
+
+In linear algebra, the tensor product is most cleanly defined by a universal property, expressed as a commutative diagram.
+
+\begin{definition}[tensor product]
+    Let $V$ and $W$ be vector spaces over a field $k$. A \emph{tensor product} of $V$ and $W$ is a pair $(V \otimes W,\, \otimes)$ consisting of a vector space $V \otimes W$ together with a bilinear map
+    \[
+        \otimes : V \times W \longrightarrow V \otimes W, \qquad (v,w) \longmapsto v \otimes w,
+    \]
+    satisfying the following universal property: for every vector space $Z$ and every bilinear map $f : V \times W \to Z$, there exists a unique linear map $\tilde{f} : V \otimes W \to Z$ such that $f = \tilde{f} \circ \otimes$; equivalently, the diagram
+    \begin{equation*}
+        \begin{tikzcd}[row sep=large, column sep=large]
+            V \times W \arrow[r, "\otimes"] \arrow[dr, "f"'] & V \otimes W \arrow[d, dashed, "\exists!\,\tilde{f}"] \\
+            & Z
+        \end{tikzcd}
+    \end{equation*}
+    commutes.
+\end{definition}
+
+The pair $(V \otimes W, \otimes)$ is unique up to a unique isomorphism. % which is the standard payoff of a universal-property definition: it singles out tensor products without committing to any particular construction (e.g.\ the quotient of the free vector space on $V \times W$ by bilinearity relations).
+
+% It is simple to generalize this tensor product to tensor product of N vector spaces through iteratively tensor producting one more space. And we usually would consider the situation that some of the spaces inside ``are dual spaces'', which sounds weired because dual space is a relation, its all the linear function of a linear space which form a linear space. 
+It is simple to generalize this tensor product to tensor product of N vector spaces through iteratively tensor producting one more space. And we usually would consider the situation that some of the spaces inside are dual spaces (dual space: all the linear functions of a linear space form a linear space). It would look like
+\begin{equation}
+    V \otimes W \otimes U^* \otimes V \otimes W^* \dots
+\end{equation}
+
+And then if dual space is invovlved, we can define a linear map called contraction:
+\begin{definition}[contraction]
+    Let $V$ be a vector space over a field $k$. We adopt the \emph{right-dual convention}: the \emph{evaluation pairing} is the linear map
+    \[
+        \mathrm{ev}_V : V^* \otimes V \longrightarrow k, \qquad \omega \otimes v \longmapsto \omega(v),
+    \]
+    
+    More generally, given a tensor product
+    \[
+        T \;=\; W_1 \otimes \cdots \otimes V^* \otimes \cdots \otimes V \otimes \cdots \otimes W_N
+    \]
+    in which one factor is $V^*$ and another factor is $V$, the \emph{contraction} of these two factors is the linear map
+    \[
+        \mathrm{contr} : \; W_1 \otimes \cdots \otimes V^* \otimes \cdots \otimes V \otimes \cdots \otimes W_N
+        \;\longrightarrow\; W_1 \otimes \cdots \otimes \cdots \otimes \cdots \otimes W_N
+    \]
+    (the $V^*$ and $V$ slots are deleted from the product) determined on elementary tensors by
+    \[
+        w_1 \otimes \cdots \otimes \omega \otimes \cdots \otimes v \otimes \cdots \otimes w_N
+        \;\longmapsto\;
+        \omega(v)\; w_1 \otimes \cdots \otimes \cdots \otimes \cdots \otimes w_N,
+    \]
+    i.e.\ the paired $V^*$ and $V$ slots are evaluated against each other (producing the scalar $\omega(v)$) and removed from the product. Existence and uniqueness of $\mathrm{contr}$ follow again from the universal property of the tensor product.
+\end{definition}
+
+\begin{remark}
+  If we choose a basis coming from the tensor products of basis of each linear space, the contraction written in component language is just what we use einstein summation rule in relativity, e.g.
+  \begin{equation*}
+      T^{\,i j}{}_{i k} \;\equiv\; \sum_{i} T^{\,i j}{}_{i k}.
+  \end{equation*}
+\end{remark}
+
+The power of tensor language in linear algebra is that: after introducing the two basic things, we found almost every thing we met in linear algebra is tensor: scalar, vector, linear map, metric (bilinear form), etc. For example, a linear map $f : V \to W$ is in one to one correspondance to an element in $W \otimes V^*$, which is a rank-2 tensor, or we can formally say $Hom(V,W)$ is isomorphic to $W \otimes V^*$ through the following isomorphism:
+
+%firtst the linear map acting on a vector can be interpret as a tnsor contracting a vector.
+% \begin{equation}
+%   f: V \otimes W^* \longrightarrw Hom(V,W);
+% \end{equation}
+
+The map is built directly from contraction. To turn a tensor $w \otimes \omega \in W \otimes V^*$ into a linear map $V \to W$, ``feed in a vector and contract the $V^*$ leg against it'':
+\begin{equation}
+    \Phi : W \otimes V^* \;\longrightarrow\; \mathrm{Hom}(V,W), \qquad \Phi(w \otimes \omega)(v) \;=\; \omega(v)\, w.
+\end{equation}
+The right-hand side is bilinear in $(w,\omega)$, so by the universal property of $W \otimes V^*$ this rule extends uniquely to a well-defined linear map. The picture matches the contraction defined above: the action of the ``linear map'' on $v$ is exactly the contraction of $w \otimes \omega \otimes v \in W \otimes V^* \otimes V$ along the $V^* \otimes V$ pair, which leaves $\omega(v)\, w \in W$.
+
+To see that $\Phi$ is an isomorphism (for finite-dimensional $V$), choose a basis $\{e_i\}$ of $V$ with dual basis $\{e^i\}$ of $V^*$, and a basis $\{f_a\}$ of $W$. Then $\{f_a \otimes e^i\}$ is a basis of $W \otimes V^*$, and
+\begin{equation}
+    \Phi(f_a \otimes e^i)(e_j) \;=\; e^i(e_j)\, f_a \;=\; \delta^i_{\,j}\, f_a,
+\end{equation}
+so $\Phi(f_a \otimes e^i)$ is the elementary linear map $E^a_{\,i}$ that sends $e_i \mapsto f_a$ and kills the other basis vectors of $V$. The $E^a_{\,i}$ are themselves a basis of $\mathrm{Hom}(V,W)$ (they are the matrix units), so $\Phi$ sends a basis to a basis and is therefore a linear isomorphism. The inverse is just the matrix-element decomposition: an $f \in \mathrm{Hom}(V,W)$ with components $f(e_i) = f^a_{\,i}\, f_a$ corresponds to
+\begin{equation}
+    \Phi^{-1}(f) \;=\; f^a_{\,i}\, f_a \otimes e^i \;\in\; W \otimes V^*,
+\end{equation}
+which is the familiar move of viewing the matrix $(f^a_{\,i})$ as the components of a rank-$2$ tensor with one upper and one lower leg.
+
+% \begin{remark}
+%     For infinite-dimensional $V$, $\Phi$ remains injective but its image is only the \emph{finite-rank} subspace of $\mathrm{Hom}(V,W)$. So the isomorphism $W \otimes V^* \cong \mathrm{Hom}(V,W)$ is genuinely a finite-dimensional statement; in the infinite-dimensional case one has $W \otimes V^* \cong \{\text{finite-rank linear maps } V \to W\}$ instead.
+% \end{remark}
+
 
 
 \section{Category language}
