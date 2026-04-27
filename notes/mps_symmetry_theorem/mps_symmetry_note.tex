@@ -1,0 +1,159 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{preamble}
+
+\title{\bfseries A Note on the MPS Symmetry Theorem}
+\author{}
+\date{April 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record the standard local form of an on-site symmetry for a translationally invariant matrix product state (MPS). The correct statement is that a physical symmetry can be pushed through a local tensor onto the virtual legs, where it is represented projectively in the injective case and by a block permutation plus projective action in the non-injective case. This is the form used in the MPS and SPT literature.
+\end{abstract}
+
+\section{Setup}
+
+Let \(A=\{A^i\}_{i=1}^d\), with \(A^i\in \mathbb{C}^{D\times D}\), be a translationally invariant MPS tensor, and define
+\[
+\ket{\Psi_N(A)}
+=
+\sum_{i_1,\dots,i_N}
+\Tr(A^{i_1}\cdots A^{i_N})\ket{i_1\cdots i_N}.
+\]
+Let \(u:G\to U(d)\) be a unitary on-site representation acting on the physical Hilbert space.
+
+\begin{definition}[Global on-site symmetry]
+We say \(\ket{\Psi_N(A)}\) is \(G\)-symmetric if for each \(g\in G\) there exists a phase \(e^{i\theta(g)}\) such that
+\[
+u_g^{\otimes N}\ket{\Psi_N(A)} = e^{iN\theta(g)}\ket{\Psi_N(A)}
+\]
+for all chain lengths \(N\).
+\end{definition}
+
+\begin{remark}
+The factor \(e^{i\theta(g)}\) is a one-dimensional representation and can often be removed by a phase choice. The essential invariant in one dimension is the virtual action of the symmetry.
+\end{remark}
+
+\section{Injective Case}
+
+Assume \(A\) is injective, or has been made injective after a finite blocking of sites. In this setting, symmetry of the many-body state forces a local symmetry relation on the tensor; see \cite{Sanz2009,Schuch2011,Cirac2021}.
+
+\begin{theorem}[Symmetry push-through for injective MPS]
+Let \(A\) be an injective MPS tensor and let \(u:G\to U(d)\) be a unitary on-site symmetry such that
+\[
+u_g^{\otimes N}\ket{\Psi_N(A)} = e^{iN\theta(g)}\ket{\Psi_N(A)}
+\]
+for all \(N\). Then for each \(g\in G\) there exists a unitary \(V_g\in U(D)\), unique up to phase, such that
+\begin{equation}
+\sum_{j=1}^d (u_g)_{ij} A^j = e^{i\theta(g)} V_g A^i V_g^{-1}
+\qquad \text{for all } i .
+\label{eq:injective}
+\end{equation}
+Moreover, the matrices \(V_g\) form in general a projective representation,
+\begin{equation}
+V_g V_h = \omega(g,h)\,V_{gh},
+\label{eq:projective}
+\end{equation}
+with \(\omega(g,h)\in U(1)\) a 2-cocycle.
+\end{theorem}
+
+\begin{proof}
+For fixed \(g\), define a transformed tensor
+\[
+\widetilde A^i := \sum_j (u_g)_{ij} A^j.
+\]
+By assumption, \(\widetilde A\) generates the same MPS as \(A\), up to the scalar factor \(e^{iN\theta(g)}\) on length-\(N\) chains. The fundamental theorem of MPS therefore implies that \(\widetilde A\) and \(A\) are related by a virtual gauge transformation, which gives \eqref{eq:injective}. Applying the same argument to \(gh\) and comparing it with successive application of \(g\) and \(h\) yields \eqref{eq:projective}. \qedhere
+\end{proof}
+
+\begin{remark}
+Equation \eqref{eq:injective} is the standard form used in the literature. The local tensor is not usually ``plainly invariant'' under the physical action alone. Rather, it is an intertwiner between the physical representation and the virtual one.
+\end{remark}
+
+In index notation, \eqref{eq:injective} reads
+\begin{equation}
+\sum_{j,\alpha',\beta'}
+(u_g)_{ij} (V_g)_{\alpha\alpha'} A^j_{\alpha'\beta'} (V_g^{-1})_{\beta'\beta}
+=
+e^{i\theta(g)} A^i_{\alpha\beta}.
+\label{eq:index}
+\end{equation}
+This is the form that fits naturally with tensor-network diagrams: the symmetry on the physical leg can be pushed through the tensor to the two virtual legs.
+
+\section{Non-injective Case}
+
+When the MPS has several canonical blocks, the symmetry can also permute those blocks. The standard general statement is therefore slightly broader; see \cite{Kull2017}.
+
+\begin{proposition}[Canonical-form statement for general MPS]
+Let \(A\) be a translationally invariant MPS tensor in canonical form and suppose the associated MPS is globally invariant under \(u_g^{\otimes N}\). Then one can choose the canonical form so that
+\begin{equation}
+\sum_j (u_g)_{ij} A^j
+=
+X(g)^{-1}\Pi(g)^{-1} A^i \Pi(g) X(g),
+\label{eq:noninjective}
+\end{equation}
+where \(\Pi(g)\) permutes canonical blocks and \(X(g)\) is block diagonal. On each symmetry-preserved block, the corresponding virtual action is again projective.
+\end{proposition}
+
+\begin{remark}
+Thus, in the non-injective case the symmetry data consists of two pieces:
+\begin{enumerate}[label=(\roman*)]
+\item a permutation of symmetry-broken sectors;
+\item a projective representation on each stabilized sector.
+\end{enumerate}
+This is the form often described as an induced representation.
+\end{remark}
+
+\section{Interpretation}
+
+The theorem above explains why one should be careful with phrases such as ``every local tensor can be made \(G\)-invariant.'' The standard literature says something more precise:
+\begin{itemize}
+\item the many-body on-site symmetry can be localized to a relation on each tensor;
+\item that local relation involves a nontrivial action on the virtual legs;
+\item in the injective case the virtual action is projective and classifies one-dimensional bosonic SPT order.
+\end{itemize}
+
+So if one wants to call a local tensor ``symmetric,'' the clean definition is that it satisfies the intertwiner relation \eqref{eq:index}, not that the physical action alone leaves the tensor unchanged.
+
+\section{References in the Literature}
+
+The short argument above is standard. Closely related formulations appear in:
+\begin{itemize}
+\item early symmetry analysis of translationally invariant MPS in \cite{Sanz2009};
+\item the phase-classification treatment of \cite{Schuch2011}, especially Appendix B for the injective case;
+\item the canonical-form and general-MPS statement of \cite{Kull2017}, especially Corollary 4.1 and Theorem 4;
+\item the 2021 review \cite{Cirac2021}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{Sanz2009}
+M.~Sanz, M.~M.~Wolf, D.~P\'erez-Garc\'ia, and J.~I.~Cirac,
+\newblock Matrix product states: Symmetries and two-body Hamiltonians,
+\newblock \emph{Phys. Rev. A} \textbf{79}, 042308 (2009).
+\newblock \href{https://doi.org/10.1103/PhysRevA.79.042308}{doi:10.1103/PhysRevA.79.042308}.
+
+\bibitem{Schuch2011}
+N.~Schuch, D.~P\'erez-Garc\'ia, and J.~I.~Cirac,
+\newblock Classifying quantum phases using Matrix Product States and PEPS,
+\newblock \emph{Phys. Rev. B} \textbf{84}, 165139 (2011).
+\newblock \href{https://arxiv.org/abs/1010.3732}{arXiv:1010.3732},
+\href{https://doi.org/10.1103/PhysRevB.84.165139}{doi:10.1103/PhysRevB.84.165139}.
+
+\bibitem{Kull2017}
+I.~Kull, A.~Molnar, E.~Zohar, and J.~I.~Cirac,
+\newblock Classification of Matrix Product States with a Local (Gauge) Symmetry,
+\newblock \emph{Ann. Phys.} \textbf{386}, 199--241 (2017).
+\newblock \href{https://arxiv.org/abs/1708.00362}{arXiv:1708.00362},
+\href{https://doi.org/10.1016/j.aop.2017.08.029}{doi:10.1016/j.aop.2017.08.029}.
+
+\bibitem{Cirac2021}
+J.~I.~Cirac, D.~P\'erez-Garc\'ia, N.~Schuch, and F.~Verstraete,
+\newblock Matrix product states and projected entangled pair states: Concepts, symmetries, theorems,
+\newblock \emph{Rev. Mod. Phys.} \textbf{93}, 045003 (2021).
+\newblock \href{https://doi.org/10.1103/RevModPhys.93.045003}{doi:10.1103/RevModPhys.93.045003}.
+
+\end{thebibliography}
+
+\end{document}
